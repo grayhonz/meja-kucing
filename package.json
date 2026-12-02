@@ -1,0 +1,59 @@
+{
+  "name": "meja-kucing",
+  "productName": "Meja Kucing",
+  "version": "0.2.0",
+  "description": "Meja kerja imut dengan kucing peliharaan yang membantu",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "bungkus": "electron-builder --win"
+  },
+  "build": {
+    "appId": "id.mejakucing.app",
+    "files": [
+      "main.js",
+      "preload.js",
+      "pembaruan.js",
+      "ui/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "hasil"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "ui/ikon.png",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Meja Kucing",
+      "artifactName": "Pasang-Meja-Kucing-${version}.exe"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "grayhonz",
+        "repo": "meja-kucing"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@fontsource/nunito": "^5.3.0",
+    "@fontsource/varela-round": "^5.3.0",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' file: data:">
+  <title>Meja Kucing</title>
+  <link rel="stylesheet" href="kucing.css">
+  <link rel="stylesheet" href="meja.css">
+</head>
+<body class="layar-meja">
+  <main id="papan">
+    <section class="kolom">
+      <header class="jam"><time id="jam">00.00</time><span id="tanggal"></span></header>
+      <section class="kartu tugas" aria-labelledby="j-tugas">
+        <div class="jepit" aria-hidden="true"></div>
+        <h2 id="j-tugas">Tugas hari ini</h2>
+        <p class="hitung" id="hitung-tugas"></p>
+        <ul id="daftar-tugas"></ul>
+        <form id="form-tugas" class="baris-tambah"><input id="isi-tugas" maxlength="80" placeholder="Tulis tugas baru" aria-label="Tugas baru" autocomplete="off"><button class="tbl utama" type="submit">Tambah</button></form>
+      </section>
+    </section>
+
+    <section class="kolom tengah">
+      <section class="rak" aria-label="Pintasan">
+        <div class="hiasan" id="hiasan" aria-hidden="true"></div>
+        <div id="daftar-pintasan"></div>
+        <div class="papan-kayu" aria-hidden="true"></div>
+      </section>
+      <section class="tempelan" aria-labelledby="j-tempel">
+        <div class="kepala-tempel"><h2 id="j-tempel">Catatan &amp; foto</h2>
+          <button class="tbl" id="tambah-catatan">Catatan baru</button><button class="tbl" id="tambah-foto">Tempel foto</button></div>
+        <div id="daftar-tempel"></div>
+      </section>
+    </section>
+
+    <section class="kolom">
+      <section class="kartu kalender" aria-labelledby="bulan">
+        <div class="kepala-kal"><button class="bulat" id="kal-mundur" aria-label="Bulan sebelumnya"></button><h2 id="bulan"></h2><button class="bulat" id="kal-maju" aria-label="Bulan berikutnya"></button></div>
+        <div class="hari-nama" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+        <div id="hari"></div>
+      </section>
+      <section class="kartu agenda" aria-labelledby="j-agenda">
+        <h2 id="j-agenda">Agenda</h2>
+        <ul id="daftar-agenda"></ul>
+        <form id="form-agenda" class="baris-tambah"><input id="jam-agenda" type="time" aria-label="Jam agenda"><input id="isi-agenda" maxlength="80" placeholder="Acara" aria-label="Acara" autocomplete="off"><button class="tbl utama" type="submit">Tambah</button></form>
+      </section>
+    </section>
+
+    <section class="kolom">
+      <div class="tombol-jendela"><button class="bulat" id="buka-atur" aria-label="Pengaturan" title="Pengaturan"></button><button class="bulat" id="sembunyi" aria-label="Sembunyikan meja" title="Sembunyikan meja"></button></div>
+      <section class="kartu timer" aria-labelledby="j-timer">
+        <h2 id="j-timer">Waktu fokus</h2>
+        <output id="angka-timer">25:00</output>
+        <div class="baris"><button class="tbl utama" id="t-mulai">Mulai</button><button class="tbl" id="t-ulang">Ulang</button></div>
+        <label class="pilih">Lama fokus <select id="lama-fokus"><option value="15">15 menit</option><option value="25">25 menit</option><option value="45">45 menit</option><option value="60">60 menit</option></select></label>
+      </section>
+      <section class="kartu kartu-kucing" aria-labelledby="nama-kucing">
+        <div id="pratinjau" data-pose="tidur"></div>
+        <h2 id="nama-kucing"></h2>
+        <label class="meter">Kenyang <meter id="m-kenyang" min="0" max="100" low="35" high="70" optimum="100"></meter></label>
+        <p class="sayang" id="sayang"></p>
+        <div class="baris"><button class="tbl utama" id="beri-makan">Beri makan</button><button class="tbl" id="atur-kucing">Ubah</button></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="dlg-atur" aria-labelledby="j-atur">
+    <form method="dialog">
+      <h2 id="j-atur">Pengaturan</h2>
+      <div class="dua">
+        <fieldset><legend>Kucing</legend>
+          <div id="contoh-kucing" data-pose="duduk"></div>
+          <label>Nama <input id="k-nama" maxlength="16" autocomplete="off"></label>
+          <label>Pola bulu <select id="k-pola"></select></label>
+          <div class="warna"><label>Bulu <input type="color" id="k-bulu"></label><label>Corak <input type="color" id="k-corak"></label><label>Putihnya <input type="color" id="k-putih"></label><label>Mata <input type="color" id="k-mata"></label></div>
+          <div id="contoh-warna" class="contoh-warna"></div>
+        </fieldset>
+        <fieldset><legend>Meja &amp; pengingat</legend>
+          <span class="label">Warna meja</span><div id="pilih-tema" class="tema"></div>
+          <label>Ingatkan minum <select id="i-minum"><option value="0">Tidak usah</option><option value="30">Tiap 30 menit</option><option value="60">Tiap 1 jam</option><option value="120">Tiap 2 jam</option></select></label>
+          <label class="centang"><input type="checkbox" id="i-tampil"> Kucing berjalan di layar</label>
+          <label class="centang"><input type="checkbox" id="i-diam"> Jangan ganggu (agenda tetap diingatkan)</label>
+        </fieldset>
+      </div>
+      <div class="kaki-dlg"><span id="versi"></span><button class="tbl utama" value="ok">Selesai</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-pintasan" aria-labelledby="j-pintasan">
+    <h2 id="j-pintasan">Tambah pintasan</h2>
+    <form id="form-situs"><label>Nama situs <input id="s-nama" maxlength="18" placeholder="Instagram" autocomplete="off"></label>
+      <label>Alamat <input id="s-alamat" maxlength="300" placeholder="instagram.com" autocomplete="off"></label><p class="galat" id="s-galat" role="alert"></p>
+      <button class="tbl utama" type="submit">Simpan situs</button></form>
+    <p class="atau">atau pilih dari laptop</p>
+    <div class="baris"><button class="tbl" id="p-aplikasi">Aplikasi atau berkas</button><button class="tbl" id="p-folder">Folder</button></div>
+    <div class="kaki-dlg"><button class="tbl" id="p-tutup">Batal</button></div>
+  </dialog>
+
+  <div id="pesan" role="status"><span></span><button class="tbl">Urungkan</button></div>
+  <script src="kucing-gambar.js"></script>
+  <script src="meja.js"></script>
+</body>
+</html>
